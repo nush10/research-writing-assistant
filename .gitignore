@@ -1,0 +1,26 @@
+# API Keys - NEVER upload!
+.env
+config.ini
+
+# Virtual Environment
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Outputs
+outputs/
+evaluation_reports/
+test_logs/
+crew_cache/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
