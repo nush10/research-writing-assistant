@@ -1,26 +1,80 @@
-# API Keys - NEVER upload!
+# API Keys and Secrets
 .env
-config.ini
+.env.local
+secrets.json
+config.json
+credentials.json
 
-# Virtual Environment
+# Virtual Environments
 venv/
 env/
+ENV/
+venv.bak/
+env.bak/
 
 # Python
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
+*.so
+.Python
 *.pyd
 
-# Outputs
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+*.cover
+coverage.xml
+*.log
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Project Outputs
 outputs/
 evaluation_reports/
 test_logs/
 crew_cache/
-
-# Logs
 *.log
 
-# IDE
-.vscode/
-.idea/
+# FAISS and Model files
+*.faiss
+*.pkl
+*.ckpt
+*.pth
+
+# Large files
+*.csv
+*.xlsx
+data/
+models/
+
+# Temporary files
+temp/
+tmp/
+*.tmp
+*.bak
+
+# Streamlit
+.streamlit/secrets.toml
+
+# Documentation build
+docs/_build/

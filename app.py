@@ -1,0 +1,112 @@
+"""
+Web Interface for AI Research & Writing Assistant
+Streamlit app for demonstration
+"""
+
+import streamlit as st
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+# Import your system
+from src.orchestrator_enhanced import EnhancedOrchestrator
+
+# Page config
+st.set_page_config(
+    page_title="AI Research Assistant",
+    page_icon="🤖",
+    layout="wide"
+)
+
+# Title and description
+st.title("🤖 AI-Powered Research & Writing Assistant")
+st.markdown("### Research Synthesis Tool with RAG + Multi-Agent System")
+
+# Sidebar with information
+with st.sidebar:
+    st.markdown("## 📊 System Components")
+    st.markdown("""
+    **Generative AI Technologies:**
+    - ✅ Prompt Engineering (7 agents)
+    - ✅ RAG Implementation 
+    - ✅ Multi-Agent System
+    
+    **Technical Stack:**
+    - LangChain for RAG
+    - FAISS Vector Database
+    - CrewAI Framework
+    - OpenAI GPT-4
+    
+    **System Stats:**
+    - 5 Knowledge Documents
+    - 99 Vector Chunks
+    - 7 Specialized Agents
+    """)
+
+# Main interface
+col1, col2 = st.columns([2, 1])
+
+with col1:
+    st.markdown("### Generate Research Article")
+    topic = st.text_input("Enter research topic:", placeholder="e.g., Benefits of AI in Healthcare")
+    
+    col1_1, col1_2 = st.columns(2)
+    with col1_1:
+        audience = st.selectbox("Target audience:", ["general", "technical", "academic"])
+    with col1_2:
+        max_words = st.slider("Max words:", 500, 1500, 1200)
+
+with col2:
+    st.markdown("### Quick Examples")
+    if st.button("AI in Healthcare"):
+        topic = "Benefits of AI in Healthcare"
+    if st.button("Machine Learning"):
+        topic = "Machine Learning Applications"
+    if st.button("Climate Change"):
+        topic = "AI Solutions for Climate Change"
+
+# Generate button
+if st.button("🚀 Generate Article", type="primary", use_container_width=True):
+    if topic:
+        with st.spinner("🔄 Researching and writing... (this takes 2-3 minutes)"):
+            try:
+                # Initialize system
+                orchestrator = EnhancedOrchestrator()
+                
+                # Progress updates
+                progress_bar = st.progress(0)
+                status_text = st.empty()
+                
+                status_text.text("📚 Checking knowledge base...")
+                progress_bar.progress(20)
+                
+                # Run the system
+                result = orchestrator.run_integrated_workflow(topic, audience)
+                
+                progress_bar.progress(100)
+                status_text.text("✅ Complete!")
+                
+                # Display results
+                st.success("Article generated successfully!")
+                
+                # Show article
+                st.markdown("### 📄 Generated Article")
+                st.markdown(result)
+                
+                # Statistics
+                word_count = len(str(result).split())
+                char_count = len(str(result))
+                
+                col1, col2, col3 = st.columns(3)
+                col1.metric("Words", word_count)
+                col2.metric("Characters", char_count)
+                col3.metric("Paragraphs", str(result).count('\n\n'))
+                
+            except Exception as e:
+                st.error(f"Error: {str(e)}")
+    else:
+        st.warning("Please enter a topic")
+
+# Footer
+st.markdown("---")
+st.markdown("Built with LangChain, CrewAI, and OpenAI | Research Synthesis Tool")
